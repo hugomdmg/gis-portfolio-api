@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from psycopg2.extras import RealDictCursor
 
 from config import settings
-from .importer import import_raster
+# from .importer import import_raster
 
 
 # CONFIGURATION
@@ -101,25 +101,14 @@ def root():
 
 @app.post("/rasters/import")
 def post_import_raster():
+    from .importer import import_raster
+
     if not RASTER_PATH.is_file():
         raise HTTPException(404, f"Raster no encontrado: {RASTER_PATH}")
 
-    result = import_raster(
-        RASTER_PATH,
-        TABLE,
-        DB,
-        SQL_DIR / "cleanup.sql",
+    return import_raster(
+        RASTER_PATH, TABLE, DB, SQL_DIR / "cleanup.sql"
     )
-
-    return {
-        "message": "Raster importado correctamente",
-        "file": RASTER_PATH.name,
-        "table": TABLE,
-        "srid": 4326,
-        "terrain_directory": str(TERRAIN_DIR),
-        "levels": list(LOD),
-        "import_result": result,
-    }
 
 
 @app.get("/rasters")

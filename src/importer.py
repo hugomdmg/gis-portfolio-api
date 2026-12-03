@@ -1,15 +1,18 @@
-import json, os, subprocess, tempfile
+import json
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
-import rasterio
-from rasterio.transform import from_origin
-from rasterio.warp import reproject, Resampling
 from fastapi import HTTPException
 
 NODATA = -32768
-LOD_CONFIG = {1: {"tile_size": 10, "resolution": 30}, 2: {"tile_size": 2, "resolution": 24}}
 
+LOD_CONFIG = {
+    1: {"tile_size": 10, "resolution": 30},
+    2: {"tile_size": 2, "resolution": 24}
+}
 
 def run(cmd, env, stdout=subprocess.PIPE):
     try:
@@ -21,6 +24,11 @@ def run(cmd, env, stdout=subprocess.PIPE):
 
 
 def generate_terrain_tiles(raster_path, output_dir):
+    import rasterio
+    from rasterio.transform import from_origin
+    from rasterio.warp import reproject, Resampling
+
+    # El resto de tu función queda igual
     output_dir = Path(output_dir)
     for level, cfg in LOD_CONFIG.items():
         folder = output_dir / f"lod{level}"
