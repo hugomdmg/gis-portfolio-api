@@ -1,0 +1,27 @@
+{
+  "crs": "EPSG:4326",
+  "dtype": "int16",
+  "byte_order": "little",
+  "nodata": -32768,
+  "layout": "row-major",
+  "row_order": "north-to-south",
+  "column_order": "west-to-east",
+  "levels": {
+    "1": {
+      "tile_size_degrees": 10,
+      "width": 30,
+      "height": 30,
+      "max_x": 36,
+      "max_y": 12,
+      "directory": "lod1"
+    },
+    "2": {
+      "tile_size_degrees": 2,
+      "width": 24,
+      "height": 24,
+      "max_x": 180,
+      "max_y": 60,
+      "directory": "lod2"
+    }
+  }
+}

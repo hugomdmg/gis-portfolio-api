@@ -1,8 +1,10 @@
+
+import json
 from contextlib import closing
 from pathlib import Path
 
 import psycopg2
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from psycopg2.extras import RealDictCursor
@@ -10,23 +12,35 @@ from psycopg2.extras import RealDictCursor
 from config import settings
 from .importer import import_raster
 
+
+# CONFIGURATION
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 RASTER_PATH = BASE_DIR / "data" / "world.tif"
+TERRAIN_DIR = BASE_DIR / "data" / "terrain"
 SQL_DIR = Path(__file__).resolve().parent / "sql"
+
 TABLE = "public.mapa_raster"
-DB = dict(
-    host=settings.DB_HOST,
-    port=settings.DB_PORT,
-    database=settings.DB_NAME,
-    user=settings.DB_USER,
-    password=settings.DB_PASSWORD,
-)
-LOD = {
-    1: {"size": 10, "resolution": 30},
-    2: {"size": 2, "resolution": 60},
+
+DB = {
+    "host": settings.DB_HOST,
+    "port": settings.DB_PORT,
+    "database": settings.DB_NAME,
+    "user": settings.DB_USER,
+    "password": settings.DB_PASSWORD,
 }
 
+LOD = {
+    1: {"resolution": 30, "max_x": 36, "max_y": 12},
+    2: {"resolution": 24, "max_x": 180, "max_y": 60},
+}
+
+
+# APP
+
 app = FastAPI(title=settings.APP_NAME)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -36,95 +50,102 @@ app.add_middleware(
 )
 
 
-def query(name, params=None, one=False):
+# DATABASE
+
+def query(name, one=False):
+    path = SQL_DIR / f"{name}.sql"
+
+    if not path.is_file():
+        raise HTTPException(500, f"SQL no encontrado: {path}")
+
     try:
-        with closing(psycopg2.connect(**DB)) as conn, conn.cursor(
-            cursor_factory=RealDictCursor
-        ) as cur:
-            cur.execute((SQL_DIR / f"{name}.sql").read_text(), params)
-            return cur.fetchone() if one else cur.fetchall()
+        with closing(psycopg2.connect(**DB)) as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                cur.execute(path.read_text())
+                return cur.fetchone() if one else cur.fetchall()
+
     except psycopg2.Error as e:
-        raise HTTPException(500, f"Error consultando PostGIS: {e}")
+        raise HTTPException(500, f"Error PostGIS: {e}")
 
 
-def terrain_grid(min_lon, min_lat, max_lon, max_lat, width, height, **extra):
-    bounds = dict(min_lon=min_lon, min_lat=min_lat, max_lon=max_lon, max_lat=max_lat)
-    elevations = [[None] * width for _ in range(height)]
-    for r in query("grid", {**bounds, "width": width, "height": height}):
-        elevations[r["row_idx"]][r["col_idx"]] = r["elevation"]
-    return {
-        **extra,
-        "crs": "EPSG:4326",
-        "bounds": bounds,
-        "width": width,
-        "height": height,
-        "elevations": elevations,
-    }
+# BINARY TILES
+
+def get_tile_path(level, x, y):
+    config = LOD.get(level)
+
+    if not config or not (
+        0 <= x < config["max_x"]
+        and 0 <= y < config["max_y"]
+    ):
+        raise HTTPException(404, "Tesela fuera de rango")
+
+    path = TERRAIN_DIR / f"lod{level}" / f"{x}_{y}.bin"
+
+    if not path.is_file():
+        raise HTTPException(404, "Tesela no encontrada")
+
+    expected = config["resolution"] ** 2 * 2
+
+    if path.stat().st_size != expected:
+        raise HTTPException(500, "Tamaño de tesela incorrecto")
+
+    return path
 
 
-def tile_grid(size, x, y, resolution, **extra):
-    max_x = 360 // size
-    max_y = 120 // size
-
-    if not (0 <= x < max_x and 0 <= y < max_y):
-        raise HTTPException(400, "tile_x / tile_y fuera de rango")
-
-    min_lon = -180 + x * size
-    min_lat = -60 + y * size
-
-    return terrain_grid(
-        min_lon,
-        min_lat,
-        min_lon + size,
-        min_lat + size,
-        resolution,
-        resolution,
-        tile_x=x,
-        tile_y=y,
-        **extra,
-    )
-
+# ROUTES
 
 @app.get("/")
 def root():
-    return {"app": settings.APP_NAME}
+    return {"app": settings.APP_NAME, "status": "online"}
 
 
 @app.post("/rasters/import")
 def post_import_raster():
     if not RASTER_PATH.is_file():
-        raise HTTPException(404, f"No se encuentra el raster: {RASTER_PATH}")
-    import_raster(RASTER_PATH, TABLE, DB, SQL_DIR / "cleanup.sql")
+        raise HTTPException(404, f"Raster no encontrado: {RASTER_PATH}")
+
+    result = import_raster(
+        RASTER_PATH,
+        TABLE,
+        DB,
+        SQL_DIR / "cleanup.sql",
+    )
+
     return {
-        "message": "Raster importado y optimizado correctamente",
+        "message": "Raster importado correctamente",
         "file": RASTER_PATH.name,
         "table": TABLE,
         "srid": 4326,
-        "nodata_value": 0,
-        "tile_size": "256x256",
+        "terrain_directory": str(TERRAIN_DIR),
+        "levels": list(LOD),
+        "import_result": result,
     }
 
 
 @app.get("/rasters")
 def get_rasters():
-    return {"message": "Raster info", "raster": query("raster_info", one=True)}
+    return query("raster_info", one=True)
 
 
-@app.get("/terrain/lod/{level}/{tile_x}/{tile_y}")
-def get_terrain_lod_tile(level: int, tile_x: int, tile_y: int):
-    config = LOD.get(level)
+@app.get("/terrain/bin/metadata")
+def get_terrain_metadata():
+    path = TERRAIN_DIR / "metadata.json"
 
-    if config is None:
-        raise HTTPException(400, "Nivel LOD no válido")
+    if not path.is_file():
+        raise HTTPException(404, "Metadata no disponible")
 
-    size = config["size"]
-    resolution = config["resolution"]
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise HTTPException(500, f"Error leyendo metadata: {e}")
 
-    return tile_grid(
-        size,
-        tile_x,
-        tile_y,
-        resolution,
-        level=level,
-        tile_size_degrees=size,
+
+@app.get("/terrain/bin/{level}/{x}/{y}")
+def get_terrain_tile(level: int, x: int, y: int):
+    path = get_tile_path(level, x, y)
+
+    return FileResponse(
+        path,
+        media_type="application/octet-stream",
+        headers={"Cache-Control": "public, max-age=86400"},
     )

@@ -3,7 +3,6 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-
 COPY ./config.py .
 COPY ./.env .
 
@@ -19,6 +18,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY ./src ./app
 COPY ./data ./data
+
+RUN mkdir -p /app/data/terrain
 
 EXPOSE 8000
 
