@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "build": "docker build -t gis-server .",
-        "start": "docker run -d --name gis-server -p 8000:8000 --add-host=host.docker.internal:host-gateway gis-server",
+        "start": "docker run -d --name gis-server -p 8000:8000 --add-host=host.docker.internal:host-gateway -v ./src:/app/app -v ./data:/app/data gis-server",
         "stop": "docker stop gis-server",
         "remove": "docker rm -f gis-server",
         "logs": "docker logs -f gis-server",
