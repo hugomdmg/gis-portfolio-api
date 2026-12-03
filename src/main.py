@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from psycopg2.extras import RealDictCursor
 
 from config import settings
-from importer import import_raster
+from .importer import import_raster
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RASTER_PATH = BASE_DIR / "data" / "world.tif"
