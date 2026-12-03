@@ -14,18 +14,34 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RASTER_PATH = BASE_DIR / "data" / "world.tif"
 SQL_DIR = Path(__file__).resolve().parent / "sql"
 TABLE = "public.mapa_raster"
-DB = dict(host=settings.DB_HOST, port=settings.DB_PORT, database=settings.DB_NAME,
-          user=settings.DB_USER, password=settings.DB_PASSWORD)
-LOD = {0: (30, 30), 1: (10, 30), 2: (2, 60)}  # nivel -> (grados por tesela, píxeles por lado)
+DB = dict(
+    host=settings.DB_HOST,
+    port=settings.DB_PORT,
+    database=settings.DB_NAME,
+    user=settings.DB_USER,
+    password=settings.DB_PASSWORD,
+)
+LOD = {
+    0: (30, 30),
+    1: (10, 30),
+    2: (2, 60),
+}  # nivel -> (grados por tesela, píxeles por lado)
 
 app = FastAPI(title=settings.APP_NAME)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def query(name, params=None, one=False):
     try:
-        with closing(psycopg2.connect(**DB)) as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
+        with closing(psycopg2.connect(**DB)) as conn, conn.cursor(
+            cursor_factory=RealDictCursor
+        ) as cur:
             cur.execute((SQL_DIR / f"{name}.sql").read_text(), params)
             return cur.fetchone() if one else cur.fetchall()
     except psycopg2.Error as e:
@@ -37,16 +53,23 @@ def terrain_grid(min_lon, min_lat, max_lon, max_lat, width, height, **extra):
     elevations = [[None] * width for _ in range(height)]
     for r in query("grid", {**bounds, "width": width, "height": height}):
         elevations[r["row_idx"]][r["col_idx"]] = r["elevation"]
-    return {**extra, "crs": "EPSG:4326", "bounds": bounds,
-            "width": width, "height": height, "elevations": elevations}
+    return {
+        **extra,
+        "crs": "EPSG:4326",
+        "bounds": bounds,
+        "width": width,
+        "height": height,
+        "elevations": elevations,
+    }
 
 
 def tile_grid(size, x, y, width, height, **extra):
     if not (0 <= x < 360 // size and 0 <= y < 120 // size):
         raise HTTPException(400, "tile_x / tile_y fuera de rango")
     lon, lat = -180 + x * size, -60 + y * size
-    return terrain_grid(lon, lat, lon + size, lat + size, width, height,
-                        tile_x=x, tile_y=y, **extra)
+    return terrain_grid(
+        lon, lat, lon + size, lat + size, width, height, tile_x=x, tile_y=y, **extra
+    )
 
 
 @app.get("/")
@@ -59,8 +82,14 @@ def post_import_raster():
     if not RASTER_PATH.is_file():
         raise HTTPException(404, f"No se encuentra el raster: {RASTER_PATH}")
     import_raster(RASTER_PATH, TABLE, DB, SQL_DIR / "cleanup.sql")
-    return {"message": "Raster importado y optimizado correctamente", "file": RASTER_PATH.name,
-            "table": TABLE, "srid": 4326, "nodata_value": 0, "tile_size": "256x256"}
+    return {
+        "message": "Raster importado y optimizado correctamente",
+        "file": RASTER_PATH.name,
+        "table": TABLE,
+        "srid": 4326,
+        "nodata_value": 0,
+        "tile_size": "256x256",
+    }
 
 
 @app.get("/rasters")
@@ -72,5 +101,9 @@ def get_rasters():
 def get_terrain_lod_tile(level: int, tile_x: int, tile_y: int):
     if level not in LOD:
         raise HTTPException(400, "Nivel LOD no válido")
+
     size, res = LOD[level]
-    return tile_grid(size, tile_x, tile_y, res, res, level=level, tile_size_degrees=size)
+
+    return tile_grid(
+        size, tile_x, tile_y, res, res, level=level, tile_size_degrees=size
+    )
