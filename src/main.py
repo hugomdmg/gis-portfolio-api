@@ -22,10 +22,9 @@ DB = dict(
     password=settings.DB_PASSWORD,
 )
 LOD = {
-    0: (30, 30),
-    1: (10, 30),
-    2: (2, 60),
-}  # nivel -> (grados por tesela, píxeles por lado)
+    1: {"size": 10, "resolution": 30},
+    2: {"size": 2, "resolution": 60},
+}
 
 app = FastAPI(title=settings.APP_NAME)
 app.add_middleware(
@@ -63,12 +62,26 @@ def terrain_grid(min_lon, min_lat, max_lon, max_lat, width, height, **extra):
     }
 
 
-def tile_grid(size, x, y, width, height, **extra):
-    if not (0 <= x < 360 // size and 0 <= y < 120 // size):
+def tile_grid(size, x, y, resolution, **extra):
+    max_x = 360 // size
+    max_y = 120 // size
+
+    if not (0 <= x < max_x and 0 <= y < max_y):
         raise HTTPException(400, "tile_x / tile_y fuera de rango")
-    lon, lat = -180 + x * size, -60 + y * size
+
+    min_lon = -180 + x * size
+    min_lat = -60 + y * size
+
     return terrain_grid(
-        lon, lat, lon + size, lat + size, width, height, tile_x=x, tile_y=y, **extra
+        min_lon,
+        min_lat,
+        min_lon + size,
+        min_lat + size,
+        resolution,
+        resolution,
+        tile_x=x,
+        tile_y=y,
+        **extra,
     )
 
 
@@ -99,11 +112,19 @@ def get_rasters():
 
 @app.get("/terrain/lod/{level}/{tile_x}/{tile_y}")
 def get_terrain_lod_tile(level: int, tile_x: int, tile_y: int):
-    if level not in LOD:
+    config = LOD.get(level)
+
+    if config is None:
         raise HTTPException(400, "Nivel LOD no válido")
 
-    size, res = LOD[level]
+    size = config["size"]
+    resolution = config["resolution"]
 
     return tile_grid(
-        size, tile_x, tile_y, res, res, level=level, tile_size_degrees=size
+        size,
+        tile_x,
+        tile_y,
+        resolution,
+        level=level,
+        tile_size_degrees=size,
     )
