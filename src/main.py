@@ -65,31 +65,7 @@ def post_import_raster():
 
 @app.get("/rasters")
 def get_rasters():
-    return {"message": "Información del raster", "raster": query("raster_info", one=True)}
-
-
-@app.get("/terrain/download")
-def download_terrain():
-    if not RASTER_PATH.is_file():
-        raise HTTPException(404, "No se encuentra el archivo GeoTIFF original")
-    return FileResponse(str(RASTER_PATH), media_type="image/tiff", filename="world.tif")
-
-
-@app.get("/terrain/grid")
-def get_terrain_grid(
-    min_lon: float = Query(-180, ge=-180, le=180), min_lat: float = Query(-60, ge=-90, le=90),
-    max_lon: float = Query(180, ge=-180, le=180), max_lat: float = Query(60, ge=-90, le=90),
-    width: int = Query(360, ge=2, le=512), height: int = Query(120, ge=2, le=512),
-):
-    if min_lon >= max_lon or min_lat >= max_lat:
-        raise HTTPException(400, "Los límites geográficos no son válidos")
-    return terrain_grid(min_lon, min_lat, max_lon, max_lat, width, height)
-
-
-@app.get("/terrain/tile/{tile_x}/{tile_y}")
-def get_terrain_tile(tile_x: int, tile_y: int, width: int = Query(30, ge=2, le=256),
-                     height: int = Query(30, ge=2, le=256)):
-    return tile_grid(10, tile_x, tile_y, width, height)
+    return {"message": "Raster info", "raster": query("raster_info", one=True)}
 
 
 @app.get("/terrain/lod/{level}/{tile_x}/{tile_y}")

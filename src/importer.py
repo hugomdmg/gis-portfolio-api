@@ -5,7 +5,6 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-
 def run(cmd, env, stdout=subprocess.PIPE):
     try:
         r = subprocess.run(cmd, stdout=stdout, stderr=subprocess.PIPE, text=True, env=env)
