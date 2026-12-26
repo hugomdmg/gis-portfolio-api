@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from psycopg2.extras import RealDictCursor
 
 from config import settings
-# from .importer import import_raster
+from .cog_endpoints import router as cog_router
 
 
 # CONFIGURATION
@@ -48,6 +48,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# COG ROUTER
+
+app.include_router(cog_router)
 
 
 # DATABASE
@@ -96,7 +101,10 @@ def get_tile_path(level, x, y):
 
 @app.get("/")
 def root():
-    return {"app": settings.APP_NAME, "status": "online"}
+    return {
+        "app": settings.APP_NAME,
+        "status": "online"
+    }
 
 
 @app.post("/rasters/import")
@@ -104,10 +112,16 @@ def post_import_raster():
     from .importer import import_raster
 
     if not RASTER_PATH.is_file():
-        raise HTTPException(404, f"Raster no encontrado: {RASTER_PATH}")
+        raise HTTPException(
+            404,
+            f"Raster no encontrado: {RASTER_PATH}"
+        )
 
     return import_raster(
-        RASTER_PATH, TABLE, DB, SQL_DIR / "cleanup.sql"
+        RASTER_PATH,
+        TABLE,
+        DB,
+        SQL_DIR / "cleanup.sql"
     )
 
 
@@ -124,9 +138,15 @@ def get_terrain_metadata():
         raise HTTPException(404, "Metadata no disponible")
 
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
     except (OSError, json.JSONDecodeError) as e:
-        raise HTTPException(500, f"Error leyendo metadata: {e}")
+        raise HTTPException(
+            500,
+            f"Error leyendo metadata: {e}"
+        )
 
 
 @app.get("/terrain/bin/{level}/{x}/{y}")
@@ -136,5 +156,7 @@ def get_terrain_tile(level: int, x: int, y: int):
     return FileResponse(
         path,
         media_type="application/octet-stream",
-        headers={"Cache-Control": "public, max-age=86400"},
+        headers={
+            "Cache-Control": "public, max-age=86400"
+        },
     )

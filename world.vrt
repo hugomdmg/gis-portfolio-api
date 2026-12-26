@@ -1,0 +1,271 @@
+<VRTDataset rasterXSize="432023" rasterYSize="144023">
+  <GeoTransform> -1.8000958333356539e+02,  8.3333335351198912e-04,  0.0000000000000000e+00,  6.0009584059976817e+01,  0.0000000000000000e+00, -8.3333335351198912e-04</GeoTransform>
+  <VRTRasterBand dataType="Int16" band="1">
+    <NoDataValue>-32768</NoDataValue>
+    <ColorInterp>Gray</ColorInterp>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00e000_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36024" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36024" ySize="36023" />
+      <DstRect xOff="215998.994827783" yOff="36000" xSize="36024" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00e030_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="251999.993897975" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00e060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="287999.993026257" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00e090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="323999.992154539" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00e120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="359999.991282821" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00w030_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="179999.995525181" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00w060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="143999.996513128" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00w090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="107999.997384846" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n00w120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="71999.9982275069" yOff="36000" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e000_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36024" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36024" ySize="36023" />
+      <DstRect xOff="215998.994827783" yOff="0" xSize="36024" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e030_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="251999.993897975" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="287999.993026257" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="323999.992154539" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="359999.991282821" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30e150_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="395999.990411103" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w030_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="179999.995612353" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="143999.996513128" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="107999.997384846" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="71999.9982565642" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w150_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="36000" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_n30w180_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30e000_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="215999.994624406" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30e030_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="251999.993897975" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30e090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="323999.991980195" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30e120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="359999.991282821" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30e150_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="395999.990411103" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30w060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="143999.996513128" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s30w090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="107999.997384846" yOff="71999.9982855972" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s60e090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="323999.991457165" yOff="107999.998111254" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s60e120_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="359999.991282821" yOff="107999.997878796" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s60e150_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="395999.990411103" yOff="107999.997530108" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s60w060_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="143999.996513128" yOff="107999.997530108" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">data/world_data/cut_s60w090_comprimido.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="36023" RasterYSize="36023" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="36023" ySize="36023" />
+      <DstRect xOff="107999.997123331" yOff="107999.997530108" xSize="36023" ySize="36023" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>
