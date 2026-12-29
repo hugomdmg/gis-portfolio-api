@@ -11,6 +11,7 @@ from psycopg2.extras import RealDictCursor
 
 from config import settings
 from .cog_endpoints import router as cog_router
+from .clouds_router import router as clouds_router
 
 
 # CONFIGURATION
@@ -47,12 +48,22 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=[
+        "X-Grid-Width",
+        "X-Grid-Height",
+        "X-NoData",
+        "X-Dtype",
+        "X-Byte-Order",
+        "X-Cloud-Units",
+        "X-Cloud-Source",
+    ],
 )
 
 
-# COG ROUTER
+# ROUTERS
 
 app.include_router(cog_router)
+app.include_router(clouds_router)
 
 
 # DATABASE
